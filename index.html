@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Solar System — Zero JavaScript</title>
+<meta name="description" content="A fully animated, interactive solar system built with pure CSS — no JavaScript at all">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cosmos">
+
+  <!-- pure-CSS controls: radio/checkbox hack + :has(), no JS anywhere -->
+  <div class="hud">
+    <div class="hud-title">
+      <span class="hud-name">CSS Solar System</span>
+    </div>
+
+    <div class="hud-row">
+      <span class="hud-label">Speed</span>
+      <input type="radio" name="speed" id="speed-slow" class="ctrl">
+      <label for="speed-slow" class="chip">Slow</label>
+      <input type="radio" name="speed" id="speed-normal" class="ctrl" checked>
+      <label for="speed-normal" class="chip">Normal</label>
+      <input type="radio" name="speed" id="speed-fast" class="ctrl">
+      <label for="speed-fast" class="chip">Fast</label>
+    </div>
+
+    <div class="hud-row">
+      <input type="checkbox" id="pause-toggle" class="ctrl">
+      <label for="pause-toggle" class="chip toggle-chip">Pause orbits</label>
+      <input type="checkbox" id="labels-toggle" class="ctrl">
+      <label for="labels-toggle" class="chip toggle-chip">Show labels</label>
+    </div>
+
+    <p class="hud-hint">hover any planet to see its name · everything here, including these controls, runs on CSS selectors alone</p>
+  </div>
+
+  <div class="stars-far"></div>
+  <div class="stars-near"></div>
+
+  <div class="space">
+
+    <div class="sun" data-name="Sun"></div>
+
+    <div class="orbit orbit-mercury">
+      <div class="planet mercury" data-name="Mercury"></div>
+    </div>
+
+    <div class="orbit orbit-venus">
+      <div class="planet venus" data-name="Venus"></div>
+    </div>
+
+    <div class="orbit orbit-earth">
+      <div class="planet earth" data-name="Earth">
+        <div class="moon-orbit">
+          <div class="moon" data-name="Moon"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="orbit orbit-mars">
+      <div class="planet mars" data-name="Mars"></div>
+    </div>
+
+    <div class="asteroid-belt">
+      <div class="rock r1"></div><div class="rock r2"></div><div class="rock r3"></div>
+      <div class="rock r4"></div><div class="rock r5"></div><div class="rock r6"></div>
+      <div class="rock r7"></div><div class="rock r8"></div><div class="rock r9"></div>
+      <div class="rock r10"></div><div class="rock r11"></div><div class="rock r12"></div>
+    </div>
+
+    <div class="orbit orbit-jupiter">
+      <div class="planet jupiter" data-name="Jupiter"></div>
+    </div>
+
+    <div class="orbit orbit-saturn">
+      <div class="planet saturn" data-name="Saturn">
+        <div class="saturn-ring"></div>
+      </div>
+    </div>
+
+    <div class="orbit orbit-uranus">
+      <div class="planet uranus" data-name="Uranus"></div>
+    </div>
+
+    <div class="orbit orbit-neptune">
+      <div class="planet neptune" data-name="Neptune"></div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

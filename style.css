@@ -1,0 +1,522 @@
+:root{
+  --display: 'Space Grotesk', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+
+body{
+  background:#04060c;
+  color:#e8f0ff;
+  font-family:var(--mono);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+.ctrl{
+  position:absolute;
+  opacity:0;
+  width:0; height:0;
+  pointer-events:none;
+}
+
+.cosmos{
+  position:relative;
+  min-height:100vh;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 30%, #10152a 0%, #04060c 65%);
+}
+
+/* ---------- starfields (pure CSS, generated dot positions) ---------- */
+.stars-far, .stars-near{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.stars-far{
+  width:2px; height:2px;
+  border-radius:50%;
+  box-shadow:
+    71.76vw 20.36vh #fff,
+    63.42vw 26.4vh #fff,
+    48.85vw 90.53vh #fff,
+    84.61vw 9.23vh #fff,
+    42.36vw 27.67vh #fff,
+    0.35vw 77.11vh #fff,
+    63.71vw 26.2vh #fff,
+    74.12vw 55.17vh #fff,
+    42.77vw 0.97vh #fff,
+    7.52vw 88.31vh #fff,
+    90.39vw 54.56vh #fff,
+    83.46vw 58.25vh #fff,
+    14.81vw 12.74vh #fff,
+    30.83vw 89.9vh #fff,
+    79.61vw 86.07vh #fff,
+    89.89vw 21.01vh #fff,
+    24.95vw 10.28vh #fff,
+    78.01vw 88.41vh #fff,
+    40.64vw 62.07vh #fff,
+    15.46vw 92.99vh #fff,
+    86.46vw 97.62vh #fff,
+    81.08vw 88.14vh #fff,
+    2.48vw 73.66vh #fff,
+    33.22vw 93.08vh #fff,
+    80.22vw 86.41vh #fff,
+    81.07vw 26.68vh #fff,
+    78.74vw 10.81vh #fff,
+    87.22vw 85.86vh #fff,
+    22.24vw 81.66vh #fff,
+    46.03vw 30.52vh #fff,
+    79.53vw 22.76vh #fff,
+    2.37vw 19.31vh #fff,
+    32.83vw 86.44vh #fff,
+    96.69vw 27.91vh #fff,
+    64.15vw 39.97vh #fff,
+    98.11vw 53.62vh #fff,
+    93.92vw 11.53vh #fff,
+    97.04vw 17.86vh #fff,
+    96.25vw 26.55vh #fff,
+    10.84vw 43.46vh #fff,
+    72.85vw 31.37vh #fff,
+    60.62vw 51.14vh #fff,
+    38.52vw 57.66vh #fff,
+    25.47vw 70.88vh #fff,
+    0.17vw 92.56vh #fff,
+    53.85vw 71.94vh #fff,
+    74.2vw 67.06vh #fff,
+    36.42vw 7.0vh #fff,
+    66.42vw 33.02vh #fff,
+    31.39vw 84.8vh #fff,
+    71.98vw 30.03vh #fff,
+    30.93vw 40.84vh #fff,
+    40.24vw 29.57vh #fff,
+    12.73vw 42.04vh #fff,
+    94.04vw 67.73vh #fff,
+    90.28vw 61.55vh #fff,
+    30.09vw 54.79vh #fff,
+    0.04vw 28.69vh #fff,
+    42.99vw 58.0vh #fff,
+    65.47vw 46.5vh #fff,
+    44.22vw 21.37vh #fff,
+    47.32vw 90.12vh #fff,
+    79.6vw 16.97vh #fff,
+    8.48vw 51.55vh #fff,
+    63.29vw 33.52vh #fff,
+    81.84vw 75.11vh #fff,
+    67.28vw 22.46vh #fff,
+    19.91vw 2.44vh #fff,
+    24.48vw 47.51vh #fff,
+    84.97vw 7.28vh #fff,
+    41.44vw 62.98vh #fff,
+    19.44vw 69.64vh #fff,
+    49.44vw 24.4vh #fff,
+    65.61vw 0.55vh #fff,
+    75.1vw 77.0vh #fff,
+    10.66vw 42.51vh #fff,
+    17.59vw 95.8vh #fff,
+    51.8vw 5.02vh #fff,
+    24.92vw 84.83vh #fff,
+    45.65vw 80.14vh #fff,
+    66.76vw 98.79vh #fff,
+    59.55vw 95.0vh #fff,
+    89.14vw 61.27vh #fff,
+    71.93vw 50.48vh #fff,
+    83.06vw 54.79vh #fff,
+    89.72vw 74.37vh #fff,
+    47.47vw 25.92vh #fff,
+    24.72vw 63.77vh #fff,
+    76.58vw 52.13vh #fff,
+    62.67vw 27.46vh #fff;
+  animation:twinkle 5s ease-in-out infinite alternate;
+}
+.stars-near{
+  width:3px; height:3px;
+  border-radius:50%;
+  box-shadow:
+    63.94vw 2.5vh #fff,
+    27.5vw 22.32vh #fff,
+    73.65vw 67.67vh #fff,
+    89.22vw 8.69vh #fff,
+    42.19vw 2.98vh #fff,
+    21.86vw 50.54vh #fff,
+    2.65vw 19.88vh #fff,
+    64.99vw 54.49vh #fff,
+    22.04vw 58.93vh #fff,
+    80.94vw 0.65vh #fff,
+    80.58vw 69.81vh #fff,
+    34.03vw 15.55vh #fff,
+    95.72vw 33.66vh #fff,
+    9.27vw 9.67vh #fff,
+    84.75vw 60.37vh #fff,
+    80.71vw 72.97vh #fff,
+    53.62vw 97.31vh #fff,
+    37.85vw 55.2vh #fff,
+    82.94vw 61.85vh #fff,
+    86.17vw 57.74vh #fff,
+    70.46vw 4.58vh #fff,
+    22.79vw 28.94vh #fff,
+    7.98vw 23.28vh #fff,
+    10.1vw 27.8vh #fff,
+    63.57vw 36.48vh #fff,
+    37.02vw 20.95vh #fff,
+    26.7vw 93.67vh #fff,
+    64.8vw 60.91vh #fff,
+    17.11vw 72.91vh #fff,
+    16.34vw 37.95vh #fff,
+    98.95vw 64.0vh #fff,
+    55.69vw 68.46vh #fff,
+    84.29vw 77.6vh #fff,
+    22.9vw 3.21vh #fff,
+    31.55vw 26.77vh #fff,
+    21.1vw 94.29vh #fff,
+    87.64vw 31.47vh #fff,
+    65.54vw 39.56vh #fff,
+    91.45vw 45.89vh #fff,
+    26.49vw 24.66vh #fff,
+    56.14vw 26.27vh #fff,
+    58.46vw 89.78vh #fff,
+    39.94vw 21.93vh #fff,
+    99.75vw 50.95vh #fff,
+    9.09vw 4.71vh #fff,
+    10.96vw 62.74vh #fff,
+    79.21vw 42.22vh #fff,
+    6.35vw 38.16vh #fff,
+    99.61vw 52.91vh #fff,
+    97.11vw 86.08vh #fff,
+    1.15vw 72.07vh #fff,
+    68.17vw 53.7vh #fff,
+    26.68vw 64.1vh #fff,
+    11.16vw 43.48vh #fff,
+    45.37vw 95.38vh #fff,
+    87.59vw 26.34vh #fff,
+    50.06vw 17.87vh #fff,
+    91.26vw 87.05vh #fff,
+    29.84vw 63.89vh #fff,
+    60.9vw 15.28vh #fff,
+    76.25vw 53.94vh #fff,
+    77.86vw 53.04vh #fff,
+    0.06vw 32.42vh #fff,
+    1.95vw 92.91vh #fff,
+    87.87vw 83.17vh #fff,
+    30.75vw 5.79vh #fff,
+    87.8vw 94.69vh #fff,
+    8.57vw 48.6vh #fff,
+    6.92vw 76.06vh #fff,
+    76.58vw 12.84vh #fff,
+    47.53vw 54.98vh #fff,
+    26.51vw 87.24vh #fff,
+    42.31vw 21.18vh #fff,
+    53.93vw 72.99vh #fff,
+    20.12vw 31.17vh #fff,
+    99.51vw 64.99vh #fff,
+    43.81vw 51.76vh #fff,
+    12.1vw 22.47vh #fff,
+    33.81vw 58.83vh #fff,
+    23.01vw 22.02vh #fff,
+    7.1vw 63.11vh #fff,
+    22.89vw 90.54vh #fff,
+    85.96vw 7.09vh #fff,
+    23.8vw 66.9vh #fff,
+    21.42vw 13.23vh #fff,
+    93.55vw 57.1vh #fff,
+    47.27vw 78.46vh #fff,
+    80.75vw 19.04vh #fff,
+    9.69vw 43.11vh #fff,
+    42.36vw 46.7vh #fff,
+    72.91vw 67.34vh #fff,
+    98.42vw 9.84vh #fff,
+    40.26vw 33.93vh #fff,
+    86.17vw 24.87vh #fff,
+    19.02vw 44.86vh #fff,
+    42.19vw 27.85vh #fff,
+    24.98vw 92.33vh #fff,
+    44.31vw 86.13vh #fff,
+    55.03vw 5.06vh #fff,
+    99.93vw 83.6vh #fff,
+    96.9vw 92.64vh #fff,
+    84.87vw 16.63vh #fff,
+    48.56vw 21.37vh #fff,
+    40.1vw 5.86vh #fff,
+    37.9vw 98.53vh #fff,
+    26.52vw 78.41vh #fff,
+    45.5vw 42.3vh #fff,
+    95.73vw 99.54vh #fff,
+    55.58vw 71.84vh #fff,
+    15.48vw 29.67vh #fff,
+    96.87vw 57.92vh #fff,
+    54.22vw 74.8vh #fff,
+    5.72vw 58.42vh #fff,
+    50.29vw 85.27vh #fff,
+    15.74vw 96.08vh #fff,
+    8.01vw 18.58vh #fff,
+    59.5vw 67.52vh #fff,
+    23.52vw 11.99vh #fff,
+    89.03vw 24.62vh #fff,
+    59.45vw 61.94vh #fff,
+    41.92vw 58.37vh #fff,
+    52.28vw 93.47vh #fff,
+    20.43vw 71.62vh #fff,
+    23.87vw 39.58vh #fff,
+    67.17vw 30.0vh #fff,
+    31.62vw 75.19vh #fff,
+    7.25vw 45.83vh #fff,
+    99.85vw 99.61vh #fff,
+    7.33vw 21.32vh #fff,
+    26.52vw 93.33vh #fff,
+    88.09vw 87.93vh #fff,
+    36.95vw 15.77vh #fff,
+    83.37vw 70.35vh #fff,
+    61.17vw 98.72vh #fff,
+    65.4vw 0.78vh #fff,
+    81.71vw 29.94vh #fff,
+    66.34vw 93.89vh #fff,
+    13.43vw 11.54vh #fff,
+    10.7vw 55.32vh #fff,
+    27.23vw 60.48vh #fff;
+  animation:twinkle 4s ease-in-out infinite alternate-reverse;
+}
+@keyframes twinkle{
+  from{ opacity:.35; }
+  to{ opacity:.95; }
+}
+
+/* ---------- HUD ---------- */
+.hud{
+  position:relative;
+  z-index:100;
+  max-width:640px;
+  margin:0 auto;
+  padding:28px 24px 10px;
+  text-align:center;
+}
+.hud-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.hud-name{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(20px,4vw,28px);
+}
+.hud-badge{
+  font-family:var(--mono);
+  font-size:11px;
+  color:#7ee787;
+  border:1px solid rgba(126,231,135,.4);
+  background:rgba(126,231,135,.08);
+  padding:4px 10px;
+  border-radius:20px;
+}
+.hud-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.hud-label{
+  font-size:11px;
+  color:#7d8ba0;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  margin-right:4px;
+}
+.chip{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:12.5px;
+  color:#c7d3e6;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.15);
+  padding:7px 14px;
+  border-radius:16px;
+  cursor:pointer;
+  transition:background .15s, border-color .15s, color .15s;
+}
+.chip:hover{ border-color:rgba(255,255,255,.35); }
+#speed-slow:checked + .chip,
+#speed-normal:checked + .chip,
+#speed-fast:checked + .chip{
+  background:rgba(56,189,248,.18);
+  border-color:#38bdf8;
+  color:#bce8fd;
+}
+#pause-toggle:checked + .chip,
+#labels-toggle:checked + .chip{
+  background:rgba(250,204,21,.15);
+  border-color:#facc15;
+  color:#ffe9a8;
+}
+.hud-hint{
+  font-size:11.5px;
+  color:#5b6678;
+  max-width:480px;
+  margin:6px auto 0;
+  line-height:1.6;
+}
+
+/* ---------- space stage ---------- */
+.space{
+  --speed: 1;
+  position:relative;
+  width:100vmin;
+  height:100vmin;
+  max-width:1000px;
+  max-height:1000px;
+  margin:10px auto 60px;
+}
+.cosmos:has(#speed-slow:checked) .space{ --speed:1.8; }
+.cosmos:has(#speed-fast:checked) .space{ --speed:0.5; }
+.cosmos:has(#pause-toggle:checked) .space *{
+  animation-play-state:paused !important;
+}
+.cosmos:has(#labels-toggle:checked) .space .planet::after,
+.cosmos:has(#labels-toggle:checked) .space .sun::after,
+.cosmos:has(#labels-toggle:checked) .space .moon::after{
+  opacity:1;
+}
+
+/* ---------- sun ---------- */
+.sun{
+  position:absolute;
+  top:50%; left:50%;
+  width:11vmin; height:11vmin;
+  margin:-5.5vmin 0 0 -5.5vmin;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff3c4, #ffcf5c 45%, #ff9d3d 80%);
+  box-shadow:0 0 60px 18px rgba(255,180,60,.45), 0 0 120px 50px rgba(255,140,40,.2);
+  animation:sun-pulse 3.4s ease-in-out infinite;
+  z-index:10;
+}
+@keyframes sun-pulse{
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.045); }
+}
+
+/* ---------- orbit rings ---------- */
+.orbit{
+  position:absolute;
+  top:50%; left:50%;
+  border-radius:50%;
+  border:1px dashed rgba(255,255,255,.12);
+  animation:orbit-spin calc(var(--base-dur) * var(--speed)) linear infinite;
+}
+@keyframes orbit-spin{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+@keyframes counter-spin{ from{ transform:rotate(0deg); } to{ transform:rotate(-360deg); } }
+
+.orbit-mercury{ --base-dur:3.8s; width:20vmin; height:20vmin; margin:-10vmin 0 0 -10vmin; }
+.orbit-venus  { --base-dur:5.6s; width:29vmin; height:29vmin; margin:-14.5vmin 0 0 -14.5vmin; }
+.orbit-earth  { --base-dur:7.5s; width:38vmin; height:38vmin; margin:-19vmin 0 0 -19vmin; }
+.orbit-mars   { --base-dur:9.6s; width:47vmin; height:47vmin; margin:-23.5vmin 0 0 -23.5vmin; }
+.orbit-jupiter{ --base-dur:14s;  width:62vmin; height:62vmin; margin:-31vmin 0 0 -31vmin; }
+.orbit-saturn { --base-dur:18s;  width:74vmin; height:74vmin; margin:-37vmin 0 0 -37vmin; }
+.orbit-uranus { --base-dur:22s;  width:85vmin; height:85vmin; margin:-42.5vmin 0 0 -42.5vmin; }
+.orbit-neptune{ --base-dur:26s;  width:95vmin; height:95vmin; margin:-47.5vmin 0 0 -47.5vmin; }
+
+/* ---------- planets (positioned at top of their orbit ring) ---------- */
+.planet{
+  position:absolute;
+  top:0; left:50%;
+  border-radius:50%;
+  animation:counter-spin calc(var(--base-dur) * var(--speed)) linear infinite;
+  cursor:pointer;
+  z-index:5;
+}
+
+.mercury{ width:2.6vmin; height:2.6vmin; margin:-1.3vmin 0 0 -1.3vmin; background:radial-gradient(circle at 35% 30%, #d8cfc4, #9a8f83 70%); }
+.venus   { width:3.6vmin; height:3.6vmin; margin:-1.8vmin 0 0 -1.8vmin; background:radial-gradient(circle at 35% 30%, #ffe6b3, #e0a95c 70%); box-shadow:0 0 14px 2px rgba(255,210,140,.4); }
+.earth   { width:3.8vmin; height:3.8vmin; margin:-1.9vmin 0 0 -1.9vmin; background:radial-gradient(circle at 35% 30%, #7cc8ff, #2d6fb0 55%, #1b4a78 85%); box-shadow:0 0 16px 3px rgba(90,170,255,.35); }
+.mars    { width:2.9vmin; height:2.9vmin; margin:-1.45vmin 0 0 -1.45vmin; background:radial-gradient(circle at 35% 30%, #ff9a6b, #c2542a 70%); }
+.jupiter { width:7.2vmin; height:7.2vmin; margin:-3.6vmin 0 0 -3.6vmin; background:repeating-linear-gradient(0deg, #e8c9a0 0 8%, #c99a68 8% 16%, #e0b585 16% 24%, #b8895a 24% 32%); box-shadow:0 0 20px 4px rgba(230,180,120,.25); }
+.saturn  { width:6.2vmin; height:6.2vmin; margin:-3.1vmin 0 0 -3.1vmin; background:radial-gradient(circle at 35% 30%, #f4e2b8, #cfa96a 70%); }
+.uranus  { width:4.6vmin; height:4.6vmin; margin:-2.3vmin 0 0 -2.3vmin; background:radial-gradient(circle at 35% 30%, #bdf1ea, #6fc3c8 70%); box-shadow:0 0 14px 3px rgba(120,220,220,.3); }
+.neptune { width:4.4vmin; height:4.4vmin; margin:-2.2vmin 0 0 -2.2vmin; background:radial-gradient(circle at 35% 30%, #9fb4ff, #3d54c8 70%); box-shadow:0 0 14px 3px rgba(100,120,255,.35); }
+
+/* ---------- saturn ring ---------- */
+.saturn-ring{
+  position:absolute;
+  top:50%; left:50%;
+  width:11.5vmin; height:3vmin;
+  margin:-1.5vmin 0 0 -5.75vmin;
+  border:2px solid rgba(230,210,170,.7);
+  border-radius:50%;
+  transform:rotate(-20deg);
+  z-index:-1;
+}
+
+/* ---------- moon ---------- */
+.moon-orbit{
+  position:absolute;
+  top:50%; left:50%;
+  width:7.5vmin; height:7.5vmin;
+  margin:-3.75vmin 0 0 -3.75vmin;
+  border-radius:50%;
+  animation:orbit-spin calc(2.2s * var(--speed)) linear infinite;
+}
+.moon{
+  position:absolute;
+  top:0; left:50%;
+  width:1.1vmin; height:1.1vmin;
+  margin:-0.55vmin 0 0 -0.55vmin;
+  border-radius:50%;
+  background:#d8d8e0;
+  animation:counter-spin calc(2.2s * var(--speed)) linear infinite;
+}
+
+/* ---------- asteroid belt ---------- */
+.asteroid-belt{
+  position:absolute;
+  top:50%; left:50%;
+  width:55vmin; height:55vmin;
+  margin:-27.5vmin 0 0 -27.5vmin;
+  border-radius:50%;
+  animation:orbit-spin calc(11s * var(--speed)) linear infinite;
+}
+.rock{
+  position:absolute;
+  width:.6vmin; height:.6vmin;
+  border-radius:50%;
+  background:#8a8a92;
+}
+.r1{ top:0%; left:50%; } .r2{ top:8%; left:78%; } .r3{ top:30%; left:97%; }
+.r4{ top:58%; left:93%; } .r5{ top:80%; left:74%; } .r6{ top:96%; left:48%; }
+.r7{ top:82%; left:20%; } .r8{ top:56%; left:4%; } .r9{ top:28%; left:8%; }
+.r10{ top:6%; left:28%; } .r11{ top:44%; left:88%; } .r12{ top:68%; left:12%; }
+
+/* ---------- tooltips (pure CSS, attr()-based) ---------- */
+.planet::after, .sun::after, .moon::after{
+  content:attr(data-name);
+  position:absolute;
+  bottom:130%;
+  left:50%;
+  transform:translateX(-50%);
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:#e8f0ff;
+  background:rgba(8,12,22,.9);
+  border:1px solid rgba(255,255,255,.15);
+  padding:3px 8px;
+  border-radius:5px;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .18s ease;
+  z-index:200;
+}
+.planet:hover::after, .sun:hover::after, .moon:hover::after{ opacity:1; }
+
+@media (max-width:640px){
+  .hud-hint{ display:none; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .orbit, .planet, .moon-orbit, .moon, .asteroid-belt, .sun{
+    animation-duration:0.001s !important;
+  }
+}
